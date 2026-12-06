@@ -13,7 +13,7 @@
 class McppM < Formula
   desc "Modern C++23 build and package management tool (module-first)"
   homepage "https://github.com/mcpp-community/mcpp"
-  version "2026.12.6.1"
+  version "2026.12.6.2"
   license "Apache-2.0"
 
   # mcpp keeps its package index in sync over git.
@@ -26,18 +26,18 @@ class McppM < Formula
     depends_on arch: :arm64
     depends_on macos: :sonoma
 
-    url "https://github.com/mcpp-community/mcpp/releases/download/v2026.12.6.1/mcpp-2026.12.6.1-macosx-arm64.tar.gz"
-    sha256 "6db3a1c6a69e941ff7002f0907608cea89d03ba944cd17289f6262a10a5ae528"
+    url "https://github.com/mcpp-community/mcpp/releases/download/v2026.12.6.2/mcpp-2026.12.6.2-macosx-arm64.tar.gz"
+    sha256 "86204c58d1b3d5c585fb8d8c69c4180703477bdd88e5c48136e08b80f7272eaa"
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/mcpp-community/mcpp/releases/download/v2026.12.6.1/mcpp-2026.12.6.1-linux-x86_64.tar.gz"
-      sha256 "0a687defcc920a6ca0661ce502c3229ad59ddb220eded9e9d6b477ea7cb6c25a"
+      url "https://github.com/mcpp-community/mcpp/releases/download/v2026.12.6.2/mcpp-2026.12.6.2-linux-x86_64.tar.gz"
+      sha256 "6168e35c03c0e0bbe4b85c0d7dc6b70b3b37daad13b863c78b5fc50a9b4dad0a"
     end
     on_arm do
-      url "https://github.com/mcpp-community/mcpp/releases/download/v2026.12.6.1/mcpp-2026.12.6.1-linux-aarch64.tar.gz"
-      sha256 "a31b849c8228cd046bb2639c5b2db05545df1528d88cb1b23922a4a515ef8aad"
+      url "https://github.com/mcpp-community/mcpp/releases/download/v2026.12.6.2/mcpp-2026.12.6.2-linux-aarch64.tar.gz"
+      sha256 "c577e5d6331ed658ebfa44381e66354c0327f1d7f87476b6069bedcfd6803c54"
     end
   end
 
