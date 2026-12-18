@@ -59,45 +59,51 @@ that name belongs to core and always will.
 
 ## What gets installed, and where
 
-The formula ships the **prebuilt release artifacts** — byte-identical to what
+The formula ships the **prebuilt release artifact** — byte-identical to what
 upstream's `install.sh` one-liner downloads, verified against the `.sha256`
-sidecars published beside them.
+sidecar published beside it. From mcpp 2026.12.19.1 on that is the openkal
+bundle: mcpp is an ok image, and the bundle's launcher starts this machine's
+runner with the image of its architecture. The formula keeps only what this
+machine runs.
 
 | Path | Contents | Owner |
 | --- | --- | --- |
 | `$(brew --prefix)/bin/mcpp` | launcher script | Homebrew |
-| `<Cellar>/mcpp-m/<ver>/libexec/bin/mcpp` | the mcpp binary | Homebrew |
-| `<Cellar>/mcpp-m/<ver>/libexec/registry/bin/xlings` | bundled xlings | Homebrew |
-| `~/.mcpp/` | registry sandbox, caches, logs, **toolchains** | you |
+| `<Cellar>/mcpp-m/<ver>/libexec/bin/mcpp` | the bundle's launcher | Homebrew |
+| `<Cellar>/mcpp-m/<ver>/libexec/lib/<arch>/mcpp.oke` | mcpp, the ok image of this architecture | Homebrew |
+| `<Cellar>/mcpp-m/<ver>/libexec/libexec/okrun/<os>-<arch>/okrun` | the platform's runner for this machine | Homebrew |
+| `~/.mcpp/` | registry, caches, logs, **toolchains** | you |
+
+A release before the bundle is a platform archive: `libexec/bin/mcpp` is the
+program and `libexec/registry/bin/xlings` the xlings released with it.
 
 ### Why a launcher instead of a plain symlink
 
-mcpp resolves `MCPP_HOME` from the *real* path of the running binary
-(canonicalized, symlinks resolved). Linked straight into `bin`, that path is
-the Cellar — so mcpp would write its registry, caches and every downloaded
-toolchain into the versioned Cellar directory, and `brew upgrade` would drop
-all of it on the next release.
+mcpp takes `MCPP_HOME` from the directory it was installed into. Linked
+straight into `bin`, that is the Cellar — so mcpp would write its registry,
+caches and every downloaded toolchain into the versioned Cellar directory, and
+`brew upgrade` would drop all of it on the next release.
 
-The launcher pins the two environment knobs the binary honors, deferring to
-anything you exported yourself:
+The launcher pins the home, deferring to anything you exported yourself:
 
 ```sh
 export MCPP_HOME="${MCPP_HOME:-$HOME/.mcpp}"
-export MCPP_VENDORED_XLINGS="${MCPP_VENDORED_XLINGS:-<libexec>/registry/bin/xlings}"
 ```
 
-So per-user state lives in `~/.mcpp` and survives upgrades; `rm -rf ~/.mcpp`
-resets mcpp without touching the Homebrew installation.
+(a release before the bundle is also told of its xlings, through
+`MCPP_VENDORED_XLINGS`). So per-user state lives in `~/.mcpp` and survives
+upgrades; `rm -rf ~/.mcpp` resets mcpp without touching the Homebrew
+installation.
 
 ## Platform support
 
 | Platform | Status |
 | --- | --- |
 | macOS arm64 (Apple silicon), macOS 14+ | supported |
-| macOS x86_64 (Intel) | no release artifact — use [`install.sh`](https://github.com/mcpp-community/mcpp#install) or `xlings install mcpp` |
+| macOS x86_64 (Intel), macOS 14+ | supported from mcpp 2026.12.19.1 (the bundle's runner); no artifact before it |
 | Linux x86_64 / aarch64 (Homebrew on Linux) | supported |
 
-The macOS binary is built with `minos 14.0`, which the formula declares as
+The macOS runners state `minos 14.0`, which the formula declares as
 `depends_on macos: :sonoma`.
 
 First `mcpp build` downloads a toolchain (LLVM on macOS) into `~/.mcpp`. That
@@ -105,12 +111,14 @@ is a one-time cost per user, not per upgrade.
 
 ## Maintenance
 
-`version`, the three `url`s and the three `sha256`s in `Formula/mcpp-m.rb` are
-machine-owned — don't hand-edit them:
+`version` and the block between `# BEGIN release` and `# END release` in
+`Formula/mcpp-m.rb` are machine-owned — don't hand-edit them. The script writes
+the block for the form the release has: the bundle's one `url` and `sha256`, or
+the three platform archives of a release before it.
 
 ```sh
 ./scripts/update-formula.sh              # follow upstream's latest release
-./scripts/update-formula.sh 2026.7.30.3  # pin an exact version
+./scripts/update-formula.sh 2026.12.19.1  # pin an exact version
 ```
 
 The script reads the `.sha256` sidecars upstream publishes (it never re-hashes
