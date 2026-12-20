@@ -15,7 +15,7 @@
 class McppM < Formula
   desc "Modern C++23 build and package management tool (module-first)"
   homepage "https://github.com/mcpp-community/mcpp"
-  version "2026.12.18.1"
+  version "2026.12.20.1"
   license "Apache-2.0"
 
   # mcpp keeps its package index in sync over git.
@@ -24,25 +24,15 @@ class McppM < Formula
   # BEGIN release -- scripts/update-formula.sh writes this block for the form
   # the release has: one openkal bundle (mcpp 2026.12.19.1 on), or a platform
   # archive per host (earlier releases).
+  #
+  # The openkal bundle runs on macOS 14 and later (its runners state that
+  # floor), on Apple silicon and Intel, and on Linux x86_64 and aarch64.
   on_macos do
-    # The release publishes an arm64-only macOS archive, built with minos 14.0.
-    depends_on arch: :arm64
     depends_on macos: :sonoma
-
-    url "https://github.com/mcpp-community/mcpp/releases/download/v2026.12.18.1/mcpp-2026.12.18.1-macosx-arm64.tar.gz"
-    sha256 "b638e29cb49647fbe2bc4dee9b08115c7d8bab95fcc02251284614018e0d3803"
   end
 
-  on_linux do
-    on_intel do
-      url "https://github.com/mcpp-community/mcpp/releases/download/v2026.12.18.1/mcpp-2026.12.18.1-linux-x86_64.tar.gz"
-      sha256 "e8ff962b8b75fdf490343888c67735002b5ab209149f97723d9e870dc6e33a32"
-    end
-    on_arm do
-      url "https://github.com/mcpp-community/mcpp/releases/download/v2026.12.18.1/mcpp-2026.12.18.1-linux-aarch64.tar.gz"
-      sha256 "d4e3f62535bc4bcfb952454b7a2c1a69d57de44e7425f3c90732b8386bb6efa1"
-    end
-  end
+  url "https://github.com/mcpp-community/mcpp/releases/download/v2026.12.20.1/mcpp-2026.12.20.1-openkal-bundle.tar.gz"
+  sha256 "bf959f46a6472148fc110ff9bcf5963a0bb9d7f36a266500a578b86a5deb41ab"
   # END release
 
   livecheck do
