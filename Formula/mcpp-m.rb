@@ -15,7 +15,7 @@
 class McppM < Formula
   desc "Modern C++23 build and package management tool (module-first)"
   homepage "https://github.com/mcpp-community/mcpp"
-  version "2026.12.26.1"
+  version "2026.12.27.1"
   license "Apache-2.0"
 
   # mcpp keeps its package index in sync over git.
@@ -31,8 +31,8 @@ class McppM < Formula
     depends_on macos: :sonoma
   end
 
-  url "https://github.com/mcpp-community/mcpp/releases/download/v2026.12.26.1/mcpp-2026.12.26.1-openkal-bundle.tar.gz"
-  sha256 "cf9021d968dfc663e2c8629e6f493e1a8ab35032a1a65911df4bfc1ed1170523"
+  url "https://github.com/mcpp-community/mcpp/releases/download/v2026.12.27.1/mcpp-2026.12.27.1-openkal-bundle.tar.gz"
+  sha256 "8d998b99d1976d9f30ae93578965b2b36664ed827aebb3613cf1bf187244a662"
   # END release
 
   livecheck do
